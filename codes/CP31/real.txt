@@ -1,8 +1,4 @@
-Sunny
-Sunny
-Sunny
-Draw
-Draw
-Aubrey
-Draw
-Sunny
+4 3 0 3 1 
+1 0 2 
+0 
+4 4 4 4 4

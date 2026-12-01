@@ -1,6 +1,24 @@
 #include <bits/stdc++.h>
 using namespace std;
-
+void solve(){
+    int n;
+    string s;
+    cin >> n >> s;
+    if (n % 2 == 1) {
+        cout << "NO\n";
+        return;
+    }
+    bool start_one=true;//1010
+    bool start_zero=true;//0101
+    for(int i=0;i<n;i++){
+        char first = (i%2==0?'0':'1');
+        char second = (i%2==0?'1':'0');
+        if(s[i]!=first)start_one=false;
+        if(s[i]!=second)start_zero=false;
+    }
+    cout << (start_one || start_zero?"NO\n":"YES\n");
+    return;
+}
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
@@ -8,45 +26,7 @@ int main() {
     int t = 1;
     cin >> t;
     while (t--) {
-        int n;
-        cin >> n;
-        string str;
-        cin >> str;
-        if(n%2) cout << "NO";
-
-        int zeros=0;
-        vector<int> zpos;
-        int ones=0;
-        vector<int> opos;
-        for(int i=0;i<n;i++){
-            if(str[i]=='0'){
-                zeros++;
-                zpos.push_back(i);
-            }
-            else {
-                ones++;
-                opos.push_back(i);
-            }
-        }
-        int r;
-        while(zeros>1){
-            for(int l=0;l<n;l++){
-                if(str[l]=='0'){
-                    r=l+2;
-                    if(r>=n)break;
-                    while(str[r]=='1'){
-                        r++;
-                    }
-                    str.erase(v.begin() + 2);
-
-                }
-                
-
-            }
-        }
-        
-
-
+        solve();
     }
     return 0;
 }
